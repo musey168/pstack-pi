@@ -10,10 +10,10 @@ The skills in this repo are already adapted: each one that uses Cursor names car
 
 ```sh
 mkdir -p ~/.config/pi/skills
-ln -sfn <pstack>/skills ~/.config/pi/skills/pstack
+ln -sfn <pstack> ~/.config/pi/skills/pstack-pi
 ```
 
-Pi reads user skills from `~/.config/pi/skills` and `~/.agents/skills`. The one link makes every pstack skill a user skill, and the relative links inside `SKILL.md` (`../<name>/SKILL.md`, `../../docs/...`, `../../agents/...`) resolve through it. The rest of the 58 skills carry `disable-model-invocation: true`: Pi leaves them out of the prompt's automatic catalog, still offers them by `@` mention, and the model can read them by path.
+Link the package root, not `skills/`: then a skill's catalog path is `~/.config/pi/skills/pstack-pi/skills/<name>/SKILL.md`, and the relative links inside `SKILL.md` (`../<name>/SKILL.md`, `../../docs/...`, `../../agents/...`) resolve lexically to `<pstack>/docs/...` without needing to resolve the link first. Pi reads user skills from `~/.config/pi/skills` and `~/.agents/skills`; it walks into the link and finds the 60 `SKILL.md` files under `skills/`. The Global `pi.prompt.skills` thing must also have its Home folder skills switch on, or no user skill reaches any prompt. The 58 explicit-only skills carry `disable-model-invocation: true`: Pi leaves them out of the prompt's automatic catalog, still offers them by `@` mention, and the model can read them by path.
 
 ## Tools and invocation
 
@@ -100,7 +100,7 @@ Follow the skill's steps with these substitutions:
 | Cursor | Pi |
 | --- | --- |
 | `.cursor/skills/`, `~/.cursor/skills/` | Project skills in `.pi/skills/` (Pi also reads `.agents/skills/` in the project and its parent folders up to the git root); personal skills in `~/.config/pi/skills/` (and `~/.agents/skills/`). |
-| `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | Use the installed `<pstack>` path (the real path behind `~/.config/pi/skills/pstack`). |
+| `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | Use the installed `<pstack>` path (the real path behind `~/.config/pi/skills/pstack-pi`). |
 | `.cursor/rules/`, always-applied rules | Global `~/.config/pi/AGENTS.md`, a project `AGENTS.md`, or a Pi instructions thing. The model sheet above is the exception. |
 | `https://github.com/cursor/plugins/blob/main/pstack/<path>` | Read `<pstack>/<path>`; give the public URL to the person when they need a link. |
 | `agent-transcripts/`, `~/.cursor/projects/<slug>/...` | Pi keeps conversations in its own store, not as readable transcript files. Use `pi__context__tools__search` and `pi__context__tools__read` for this conversation's earlier messages (they also work after a compaction or handoff). For another conversation or session, ask the person for the material, or use `pi__agent_to_agent__messages` when the other side is a peer agent session. Never open Pi's server database (`store.sqlite`, `search.sqlite`) directly: it is internal and holds other people's private chats. |
