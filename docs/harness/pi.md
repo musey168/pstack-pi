@@ -1,6 +1,6 @@
 # pstack in Pi
 
-pstack skills use Cursor names. In Pi, read this file once per session. Apply these mappings wherever a skill or its references use those names. `<pstack>` is the installed folder that holds `skills/`, `docs/` and `agents/` (the skill catalog's `location` points at `<pstack>/skills/<name>/SKILL.md`; go up two levels from the skill folder). Use the tools and argument schemas the current session exposes. Clients can expose different tools.
+pstack skills use Cursor names. In Pi, read this whole file once per session (about 170 lines; do not stop at a `head` cut), then apply these mappings wherever a skill or its references use those names. `<pstack>` is the installed folder that holds `skills/`, `docs/` and `agents/` (the skill catalog's `location` points at `<pstack>/skills/<name>/SKILL.md`; go up two levels from the skill folder). Use the tools and argument schemas the current session exposes. Clients can expose different tools. Test log and known gaps: [pi-audit.md](pi-audit.md).
 
 Pi agents get direct file and shell tools (`read`, `write`, `edit`, `bash`) and, behind code mode, namespaced tools called as `tools.<namespace>__<name>(args)` inside a script. `api("<namespace>")` lists a namespace's tools and their signatures.
 
