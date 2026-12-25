@@ -1,6 +1,8 @@
 # pstack for Codex and Pi
 
-> **Pi:** the `pi` branch carries a Pi adaptation layer on top of the Codex port. Install and mappings: [docs/harness/pi.md](docs/harness/pi.md). `node tools/pi-layer.mjs --check` keeps it in sync; the Codex material below still applies to the `main` branch.
+> **Pi:** the `pi` branch carries a Pi adaptation layer on top of the Codex port. Install and mappings: [docs/harness/pi.md](docs/harness/pi.md). It also ships `cursor-team-kit`'s `deslop`, `control-ui` and `control-cli` under `skills-extra/` (MIT, from `cursor/plugins`). `node tools/pi-layer.mjs --check` keeps the pstack skill tree in sync; the Codex material below still applies to the `main` branch.
+>
+> Companion Pi Roam plugins used with these skills: `musey.pstack` (standing routing, in [`musey168/pi-roam-plugins`](https://github.com/musey168/pi-roam-plugins)), plus community `superdao.automations`, `powerpack.tasks`, `thurstonsand.sessions`, `fu5ha.web-access` (see `docs/harness/pi.md`).
 
 [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack) (0.15.51), ported to OpenAI Codex. The skill text stays as close to upstream as possible; only the Codex-required layer is added.
 
