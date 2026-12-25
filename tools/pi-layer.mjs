@@ -22,6 +22,36 @@ const PI_LINE =
 // Skills Pi's automatic catalog keeps, matching the Codex port's automatic set.
 const VISIBLE = new Set(["poteto-mode", "setup-pstack"]);
 
+// Host-specific paragraphs the Codex port wrote into poteto-help, restated for Pi.
+// Each pair [from, to] must match exactly once; a later upstream tweak that drops `from` shows up as drift.
+const REWRITES = new Map([
+  [
+    "skills/poteto-help/SKILL.md",
+    [
+      [
+        "and do the work under it. In Cursor, mention once that a Custom Mode keeps it on.",
+        "and do the work under it. In Pi, say once that mentioning `@poteto-mode` in a message is how it runs.",
+      ],
+      [
+        "1. Install the pstack Codex plugin as this repo's [README](../../README.md) describes: register the marketplace, install the plugin, copy the agent definitions, and write the model sheet.\n2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.\n3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.",
+        "1. Install pstack for Pi as the [README](../../README.md) and the [Pi adapter](../../docs/harness/pi.md) describe: link this package at `~/.config/pi/skills/pstack-pi`, and make sure the Global `pi.prompt.skills` thing has its Home folder skills switch on.\n2. Run `@setup-pstack` ([setup-pstack](../setup-pstack/SKILL.md)). It asks for a reasoning budget, maps a model to each role, and writes `~/.config/pi/pstack-models.md`. New sessions read it. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.\n3. Start a real task with `@poteto-mode`, a goal, and a check that can pass or fail.",
+      ],
+      [
+        "This is the Codex edition of pstack. Upstream pstack also supports Cursor and Claude Code; the [upstream README](https://github.com/cursor/plugins/blob/main/pstack/README.md) covers those hosts.\n\nIn Codex, select the installed pstack skill or use `$pstack:name`, such as `$pstack:poteto-mode`. Read the [Codex adapter](../../docs/harness/codex.md) for tools, model choices, and history. Start each new task with the skill. Cursor Custom Modes and `/loop` do not apply in Codex.\n\nFor a step that needs a Cursor-only feature, follow the host adapter's skip rule and report the missing check. Other tools can read the Agent Skills files, but need their own mappings for tools and subagents.",
+        "This is the Pi edition of pstack. Upstream pstack also supports Cursor, Claude Code and Codex; the [upstream README](https://github.com/cursor/plugins/blob/main/pstack/README.md) covers those hosts.\n\nIn Pi, write `@<name>` in the composer, such as `@poteto-mode`, or let the automatic catalog pick `poteto-mode` or `setup-pstack`. Read the [Pi adapter](../../docs/harness/pi.md) for tools, model choices, and history. Start each new task with the skill. Cursor Custom Modes and `/loop` do not exist in Pi; the adapter gives their substitutes and the steps skipped without them.\n\nFor a step that needs a Cursor-only feature, follow the Pi adapter's skip rule and report the missing check. Other tools can read the Agent Skills files, but need their own mappings for tools and subagents.",
+      ],
+      [
+        "In Cursor, whether `/poteto-mode` stays on depends on how the user starts it:\n\n- Enter on `/poteto-mode` attaches the skill to one message. It fades as the chat moves on.\n- Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode. It stays in context every turn until the user exits the mode, and it stays out of casual turns.\n- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/poteto-mode`.\n\nLink [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, \"new task\" makes the mode match a fresh playbook. `/poteto-mode` already uses `poteto-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: \"poteto-agent\"`.",
+        "In Pi, a mentioned skill attaches per message:\n\n- `@poteto-mode` in a message expands the skill into that message. It does not carry over to the next message; mention it again for another task.\n- Pi has no Custom Mode. To keep the style on across turns, put the standing routing instruction (`tools/pi-router.md`) in `~/.config/pi/AGENTS.md` or a Pi instructions thing.\n- Mid-chat, \"new task\" makes `@poteto-mode` match a fresh playbook. `@poteto-mode` already tells the subagents its playbook steps spawn to read `worker.md` first. To get the same style from a subagent of your own, open its task with `Read <pstack>/skills/poteto-mode/worker.md before anything else.`",
+      ],
+      [
+        "| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode, or start each task with `/poteto-mode`. |",
+        "| The mode stopped applying after a few turns | Pi attaches a skill per message. Mention `@poteto-mode` again, or put the standing routing instruction in `~/.config/pi/AGENTS.md`. |",
+      ],
+    ],
+  ],
+]);
+
 const errors = [];
 const drift = [];
 const writes = new Map();
@@ -56,6 +86,11 @@ for (const folder of skillNames) {
   const p = rel(skillPath);
   const text = readFileSync(skillPath, "utf8");
   let next = text;
+
+  for (const [from, to] of REWRITES.get(p) ?? []) {
+    if (next.includes(from)) next = next.replace(from, to);
+    else if (!next.includes(to)) errors.push(p + ": rewrite text not found: " + from.slice(0, 70));
+  }
 
   if (text.includes(CODEX_LINE)) {
     next = next.split(CODEX_LINE).join(PI_LINE);
