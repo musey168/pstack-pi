@@ -52,6 +52,14 @@
 - `setup-pstack` 未运行（无 `~/.config/pi/pstack-models.md`），多模型角色未实际配置。
 - Bugbot/PR 评论流程、云端机器（SSH/Radius）未在本机实际走通（无对应 PR/机器），只能按文档路径。
 
+## 第三轮：完整 playbook 实测与配置（2026-12-25 深夜）
+
+- **任务面板重写**：新建 `pi-roam-tasks`（`musey.tasks`，基于 powerpack.tasks MIT 改写）：保留 `task_list` 工具、kind 工具、服务端不变量与压缩摘要，UI 改成自写中文面板（状态圆点、优先级小点、顶部计数、一行添加、× 删除）。已关掉 `powerpack.tasks`，浏览器实看截图确认样式干净。
+- **模型表已配**：`~/.config/pi/pstack-models.md`：主力 `deepseek-v4.1-flash-1214`（各代码/判断角色）；`hard escalation` 白天 `qwen4-max@xhigh`、夜间 `qwen3.8-max@xhigh`；`swarm workers` 白天 deepseek、夜间 `qwen3.8-flash@high`；`mechanical` 用 `qwen4-35b-a3b@low`；避开 glm-5.4/deepseek-v4-pro/qwen3.7-max。`pi.md` 新增 `day | night` 语法与额外角色说明。子代理实测：22:45 本地时间正确选到夜间侧；五种模型（qwen3.8-flash@high、qwen3.8-max@xhigh、qwen4-max@high、qwen4-35b-a3b@low、deepseek-v4.1-flash-1214@xhigh）均真实 spawn 成功并回 OK。
+- **完整 playbook 实测（bug-fix）**：用 `session_launch` 开真实主会话，在临时 git 仓库（本地无远端）上给出混合单位 bug。会话自动读到 `poteto-mode/SKILL.md`、`pi.md`、`playbooks/bug-fix.md`，并读了 principles、tdd、unslop、opening-a-pr、deslop；按步骤复现→根因→失败测试先行提交（`46f8c45`）→修复提交（`e8f8f39`）→`npm test` 3/3 通过、`1h30m=90`；结尾按 Reply 格式汇报并说明无线端所以 Opening a PR 跳过。测试会话已归档、临时目录已删。
+- **实测发现的缺口（已补）**：该次 playbook 没有调 `task_list` 建待办（poteto-mode 要求），也没有派子代理（小问题自己修了）。前者已在 `musey.pstack` 路由段与 `pi.md` 里加硬要求（“开始 playbook 先用 task_list 建清单，不要跳过”）；后者对 trivial bug 可接受，大仓里仍由模型判断。
+- **仍未测**：Bugbot/PR 评论、SSH/云端机器、外部 webhook（本机用户暂不需要）、多轮 playbook（autopilot/overnight）需要公网与真仓。
+
 ## 环境限制
 
 - Pi Roam 1.10.0（桌面 appcast 最新）；要求 `^1.11.0` 的插件（`badlogic.automation`、`monk3yd.tasks`）装不上。
