@@ -1,4 +1,6 @@
-# pstack for Codex
+# pstack for Codex and Pi
+
+> **Pi:** the `pi` branch carries a Pi adaptation layer on top of the Codex port. Install and mappings: [docs/harness/pi.md](docs/harness/pi.md). `node tools/pi-layer.mjs --check` keeps it in sync; the Codex material below still applies to the `main` branch.
 
 [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack) (0.15.51), ported to OpenAI Codex. The skill text stays as close to upstream as possible; only the Codex-required layer is added.
 

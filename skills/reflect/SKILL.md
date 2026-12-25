@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Reflect
 
-In Codex, read [the Codex adapter](../../docs/harness/codex.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Codex.
+In Pi, read [the Pi adapter](../../docs/harness/pi.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Pi.
 
 Mine this conversation for durable learnings and route each to an edit on an existing skill.
 
