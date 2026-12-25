@@ -116,6 +116,7 @@ Follow the skill's steps with these substitutions:
 | --- | --- |
 | `.cursor/skills/`, `~/.cursor/skills/` | Project skills in `.pi/skills/` (Pi also reads `.agents/skills/` in the project and its parent folders up to the git root); personal skills in `~/.config/pi/skills/` (and `~/.agents/skills/`). |
 | `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | Use the installed `<pstack>` path (the real path behind `~/.config/pi/skills/pstack-pi`). |
+| `plugins/cache/` | Pi has no plugin cache path for skills. pstack skills are read through `~/.config/pi/skills/pstack-pi`, a link to the git checkout: edit the file there and commit, or copy the skill to `~/.config/pi/skills/<name>/` for a personal variant. Never edit anything under `node_modules`. |
 | `.cursor/rules/`, always-applied rules | Global `~/.config/pi/AGENTS.md`, a project `AGENTS.md`, or a Pi instructions thing. The model sheet above is the exception. |
 | `https://github.com/cursor/plugins/blob/main/pstack/<path>` | Read `<pstack>/<path>`; give the public URL to the person when they need a link. |
 | `agent-transcripts/`, `~/.cursor/projects/<slug>/...` | Pi Sessions (`thurstonsand.sessions`) gives every agent direct tools over this Pi's transcript index: 
